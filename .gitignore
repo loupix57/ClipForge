@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Env (garder example.env / configs d'exemple)
+.env
+*.env.local
+.env.*.local
+
+# Build / output
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Base de données locale
+*.db
+*.db-journal
+api/prisma/dev.db
+api/prisma/dev.db-journal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+.venv/
+venv/
+*.egg
+
+# Conda (pas les env listés dans le repo)
+# garder environment.yml
+
+# Logs et cache
+*.log
+.npm
+.cache
+.turbo
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Rendu et assets générés (optionnel: décommenter si shared/ contient du lourd)
+# shared/renders/
+# shared/*.mp4
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/

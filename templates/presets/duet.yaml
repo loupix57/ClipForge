@@ -1,0 +1,30 @@
+name: duet_reaction
+version: 1
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+layout:
+  split:
+    left_ratio: 0.55
+    gap: 20
+    border_color: "#1F1F22"
+    border_width: 6
+  cta:
+    enabled: true
+    text: "Abonne-toi pour la suite"
+    font: "./shared/fonts/Inter-Bold.ttf"
+    size: 48
+    color: "#FFFFFF"
+    y: 1820
+text:
+  subtitles:
+    style_file: "./templates/styles/captions_karaoke.ass"
+filters:
+  - type: sharpen
+    amount: 0.6
+export:
+  codec: h264
+  crf: 20
+  preset: veryfast
+  audio_bitrate: 128k

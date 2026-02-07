@@ -1,0 +1,36 @@
+name: listicle_3points
+version: 1
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+layout:
+  cards:
+    margin: 64
+    radius: 28
+    bg: "#15161A"
+    border: "#2A2C31"
+    title_color: "#FFFFFF"
+    title_size: 64
+    icon_opacity: 0.9
+  bars:
+    top:
+      height: 140
+      color: "#000000"
+text:
+  title:
+    font: "./shared/fonts/Inter-ExtraBold.ttf"
+    shadow: {x: 2, y: 2, color: "#000000", opacity: 0.6}
+  subtitles:
+    style_file: "./templates/styles/captions_karaoke.ass"
+assets:
+  icons_dir: "./shared/icons/"
+filters:
+  - type: fade
+    in: 8
+    out: 8
+export:
+  codec: h264
+  crf: 21
+  preset: veryfast
+  audio_bitrate: 128k

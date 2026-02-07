@@ -1,0 +1,45 @@
+name: hook_broll
+version: 1
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+layout:
+  bars:
+    top:
+      height: 180
+      color: "#0E0E10"
+    bottom:
+      height: 220
+      color: "#0E0E10"
+  progress:
+    enabled: true
+    y: 1890
+    height: 8
+    color: "#00E5A8"
+text:
+  hook:
+    enabled: true
+    text_max_len: 90
+    x: 60
+    y: 90
+    font: "./shared/fonts/Inter-Bold.ttf"
+    size: 72
+    color: "#FFFFFF"
+    shadow: {x: 2, y: 2, color: "#000000", opacity: 0.6}
+  subtitles:
+    style_file: "./templates/styles/captions_karaoke.ass"
+assets:
+  broll:
+    path: "./shared/broll/default.mp4"
+    loop: true
+filters:
+  - type: vignette
+    amount: 0.3
+  - type: eq
+    saturation: 1.15
+export:
+  codec: h264
+  crf: 20
+  preset: veryfast
+  audio_bitrate: 128k

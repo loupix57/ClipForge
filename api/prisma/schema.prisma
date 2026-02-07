@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id           String          @id @default(cuid())
+  jobId        String          @unique
+  url          String
+  text         String?         
+  voice        String?         
+  preset       String?
+  status       String          @default("created")
+  output       String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  events       ProgressEvent[]
+}
+
+model ProgressEvent {
+  id        String   @id @default(cuid())
+  jobId     String
+  stage     String
+  percent   Float?
+  message   String?
+  createdAt DateTime @default(now())
+
+  job       Job      @relation(fields: [jobId], references: [jobId], onDelete: Cascade)
+  @@index([jobId])
+}
